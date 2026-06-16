@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* Base style resets and scrollbars */
+html, body {
+    font-family: 'Outfit', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #020617; /* slate-950 */
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b; /* slate-800 */
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #475569; /* slate-600 */
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+    background: rgba(15, 23, 42, 0.45); /* slate-900 / 45% */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.glass-panel-hover:hover {
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Custom glow shadows */
+.glow-primary {
+    box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.25);
+}
+.glow-emerald {
+    box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.25);
+}
+.glow-rose {
+    box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.25);
+}
+.glow-amber {
+    box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.25);
+}
+
+/* Toast Notification Styles */
+#toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 380px;
+    width: calc(100% - 48px);
+}
+
+.toast {
+    animation: toast-slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast.hide {
+    animation: toast-fade-out 0.25s ease forwards;
+}
+
+@keyframes toast-slide-in {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-fade-out {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* Progress Circular Radial Ring details */
+.progress-ring-circle {
+    transition: stroke-dashoffset 0.5s ease-in-out, stroke 0.5s ease;
+}
+
+/* Login Form Tabs styling */
+.tab-btn {
+    border-bottom: 2px solid transparent;
+    padding-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    color: #e2e8f0;
+    border-bottom-color: #6366f1; /* active theme border color is updated by js in components */
+}
+
+[data-theme="forest"] .tab-btn.active {
+    border-bottom-color: #10b981;
+}
+
+[data-theme="cyberpunk"] .tab-btn.active {
+    border-bottom-color: #a855f7;
+}
+
+[data-theme="solar"] .tab-btn.active {
+    border-bottom-color: #f59e0b;
+}
+
+/* Calculator Assistant UI buttons */
+.calc-btn {
+    transition: all 0.15s ease;
+}
+.calc-btn:active {
+    transform: scale(0.95);
+    background-color: #1e293b;
+}

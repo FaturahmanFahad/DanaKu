@@ -1,0 +1,110 @@
+/**
+ * DanaKu - Premium UI Component Styling & Theme System
+ */
+
+/* Theme Variables Definitions mapping colors */
+:root {
+    --color-primary: 99, 102, 241; /* indigo-500 */
+    --color-secondary: 16, 185, 129; /* emerald-500 */
+    --color-primary-glow: rgba(99, 102, 241, 0.15);
+}
+
+[data-theme="forest"] {
+    --color-primary: 16, 185, 129; /* emerald-500 */
+    --color-secondary: 6, 182, 212; /* cyan-500 */
+    --color-primary-glow: rgba(16, 185, 129, 0.15);
+}
+
+[data-theme="cyberpunk"] {
+    --color-primary: 168, 85, 247; /* purple-500 */
+    --color-secondary: 236, 72, 153; /* fuchsia-500 */
+    --color-primary-glow: rgba(168, 85, 247, 0.15);
+}
+
+[data-theme="solar"] {
+    --color-primary: 245, 158, 11; /* amber-500 */
+    --color-secondary: 249, 115, 22; /* orange-500 */
+    --color-primary-glow: rgba(245, 158, 11, 0.15);
+}
+
+/* Apply Theme Color overrides dynamically to styles */
+.theme-primary-bg {
+    background-color: rgb(var(--color-primary));
+}
+
+.theme-primary-text {
+    color: rgb(var(--color-primary));
+}
+
+.theme-primary-border {
+    border-color: rgba(var(--color-primary), 0.3);
+}
+
+.theme-primary-border-focus:focus {
+    border-color: rgb(var(--color-primary)) !important;
+    box-shadow: 0 0 0 3px rgba(var(--color-primary), 0.15);
+}
+
+.theme-primary-glow {
+    box-shadow: 0 0 25px -5px var(--color-primary-glow);
+}
+
+/* Savings Goal Custom Layouts */
+.goal-progress-bar {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.goal-card-hover {
+    transition: all 0.25s ease;
+}
+.goal-card-hover:hover {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(var(--color-primary), 0.25);
+    transform: translateX(2px);
+}
+
+/* Calculator Grid button layout */
+.calc-grid {
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+/* Print Page Report Media Queries Styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        font-family: 'Outfit', 'Helvetica', Arial, sans-serif;
+    }
+    
+    .glass-panel {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    
+    header, footer, form, button, #toast-container, .theme-select-wrapper, .calc-trigger, .pagination-controls, .print-btn {
+        display: none !important;
+    }
+
+    #tx-list-body tr {
+        background: white !important;
+        color: black !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+    }
+
+    td, th {
+        color: black !important;
+    }
+
+    /* Print only tags styling */
+    .print-only {
+        display: block !important;
+    }
+}
+
+.print-only {
+    display: none;
+}
